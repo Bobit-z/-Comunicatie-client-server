@@ -1,0 +1,19 @@
+import socket
+def udp_client():
+ server_ip = '193.231.17.125' 
+ server_port = 5018 
+ mesaj = "Salut, server!"
+ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+ s.settimeout(3.0) 
+
+ try:
+
+ s.sendto(mesaj.encode(), (server_ip, server_port))
+ print(f"Clientul a trimis mesajul: '{mesaj}' către {server_ip}:{server_port}")
+ data, addr = s.recvfrom(1024)
+ 
+ print(f"Clientul a primit răspunsul de la server: '{data.decode()}'")
+ except socket.timeout:
+ print("Timeout! Clientul nu a primit raspuns de la server. ")
+if __name__ == "__main__":
+ udp_client()
